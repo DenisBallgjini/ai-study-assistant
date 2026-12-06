@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}StudyAI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/study.js') }}" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">S</span><span>StudyAI<small>YOUR LEARNING WORKSPACE</small></span></a>
+{% if session.get('document_id') %}
+<p class="eyebrow">WORKSPACE</p>
+<a class="nav-link" href="{{ url_for('study') }}#ask">Ask Your Notes</a>
+<a class="nav-link" href="{{ url_for('study') }}#materials">Study materials</a>
+<div class="document"><p class="eyebrow">ACTIVE DOCUMENT</p><strong>{{ session.get('document_name', 'Lecture PDF') }}</strong><span>PDF workspace</span></div>
+{% endif %}
+<a class="new-document" href="{{ url_for('home') }}">+ New PDF</a>
+<div class="side-footer"><span class="status-dot"></span> Local AI workspace</div>
+</aside>
+<main class="main">
+<header class="topbar"><span>Study workspace</span><span class="pill">Local · RAG</span></header>
+<div class="content">{% block content %}{% endblock %}</div>
+<footer>StudyAI · AI-generated material may contain errors. Check your sources.</footer>
+</main>
+</div>
+<div class="loading" id="loading" hidden role="status" aria-live="polite"><div class="loading-card"><span class="spinner"></span><h2 id="loading-title">Working on it</h2><p id="loading-copy">Please keep this page open.</p></div></div>
+</body>
+</html>

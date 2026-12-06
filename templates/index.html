@@ -1,49 +1,20 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-
-    <title>AI Study Assistant</title>
-
-    <link
-    rel="stylesheet"
-    href="/static/css/style.css">
-
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>AI Study Assistant</h1>
-
-    <p>
-        Upload lecture notes or PDFs and
-        generate smart summaries.
-    </p>
-
-    <form
-        action="/upload"
-        method="POST"
-        enctype="multipart/form-data"
-    >
-
-        <input
-            type="file"
-            name="pdf"
-            required
-        >
-
-        <br><br>
-
-        <button type="submit">
-            Upload PDF
-        </button>
-
-    </form>
-
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+<p class="eyebrow accent">YOUR PERSONAL STUDY SPACE</p>
+<h1>Make your notes<br>work for you.</h1>
+<p class="lead">Turn lecture PDFs into searchable knowledge, focused summaries, flashcards and practice quizzes.</p>
+<form class="upload-panel" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" data-task="upload">
+<div class="upload-icon" aria-hidden="true">↑</div>
+<h2>Upload your lecture</h2><p>Choose a PDF to open your study workspace.</p>
+<label class="sr-only" for="pdf">Choose PDF</label><input id="pdf" type="file" name="pdf" accept=".pdf,application/pdf" required>
+<p class="muted small">PDF only · Up to 20 MB · Extractable text required</p>
+<button class="primary wide" type="submit">Open study workspace →</button>
+</form>
+<div class="feature-grid">
+<article><span class="feature-icon">01</span><h3>Ask your notes</h3><p>Answers grounded in retrieved passages.</p></article>
+<article><span class="feature-icon">02</span><h3>Study smarter</h3><p>Generate materials when you need them.</p></article>
+<article><span class="feature-icon">03</span><h3>Practice recall</h3><p>Reveal answers at your own pace.</p></article>
 </div>
-
-</body>
-
-</html>
+</section>
+{% endblock %}

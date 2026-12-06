@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ask Your Notes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-<div class="container">
-    <h1>Ask Your Notes</h1>
-    <h2>Question</h2>
-    <p>{{ question }}</p>
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% else %}
-        <h2>AI Answer</h2>
-        <div class="summary-box">{{ result.answer | markdown }}</div>
-        <h2>Source passages</h2>
-        {% for source in result.sources %}
-            <details>
-                <summary>PDF page {{ source.page }}</summary>
-                <p>{{ source.text }}</p>
-            </details>
-        {% else %}
-            <p>No supporting passage identified.</p>
-        {% endfor %}
-    {% endif %}
-    <h2>Ask another question</h2>
-    <form action="{{ url_for('ask') }}" method="POST">
-        <input type="text" name="question" maxlength="1000" required>
-        <label for="mode">Retrieval mode</label>
-        <select id="mode" name="mode">
-            <option value="dense" {% if mode == "dense" %}selected{% endif %}>Semantic search (fast)</option>
-            <option value="reranked" {% if mode == "reranked" %}selected{% endif %}>Semantic search + reranking</option>
-        </select>
-        <button type="submit">Ask</button>
-    </form>
-    <p><a href="{{ url_for('study') }}">Back to study materials</a> · <a href="{{ url_for('home') }}">Upload another PDF</a></p>
-</div>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}StudyAI · Ask Your Notes{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow accent">DOCUMENT CHAT</p><h1>Ask Your Notes</h1><p class="lead">Explore your lecture, one question at a time.</p></div>
+<section class="panel chat">
+<div class="message user"><p class="eyebrow">YOU</p><p>{{ question }}</p></div>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% else %}
+<div class="message ai"><p class="eyebrow accent">STUDYAI · AI ANSWER</p><div class="prose">{{ result.answer | markdown }}</div></div>
+<div class="sources"><h3>Source passages</h3>{% for source in result.sources %}<details class="recall-card"><summary><span class="number">↗</span><span>PDF page {{ source.page }}</span></summary><p>{{ source.text }}</p></details>{% else %}<p>No supporting passage identified.</p>{% endfor %}</div>{% endif %}
+<h2 class="follow-up">Ask another question</h2>{% include "_question.html" %}
+</section>
+<a class="back-link" href="{{ url_for('study') }}">← Back to study materials</a>
+{% endblock %}

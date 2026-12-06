@@ -174,7 +174,7 @@ def upload():
 
 def current_document():
     document_id = session.get("document_id", "")
-    if not re.fullmatch(r"[0-9a-f]{32}\\.pdf", document_id):
+    if not re.fullmatch(r"[0-9a-f]{32}\.pdf", document_id):
         return None
     path = UPLOADS / document_id
     return path if path.is_file() else None

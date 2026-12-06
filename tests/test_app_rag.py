@@ -25,7 +25,7 @@ def test_generate_on_demand(client, monkeypatch):
     import study_material
     monkeypatch.setattr(study, "extract_pages", lambda path: [(1, "TCP")])
     calls = []
-    def generate(pages, kind, *args):
+    def generate(pages, kind, *args, **kwargs):
         calls.append(kind)
         return "Example summary" if kind == "summary" else [{"question": "Card Q", "answer": "Card A"}]
     monkeypatch.setattr(study_material, "generate_material", generate)

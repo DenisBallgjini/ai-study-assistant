@@ -196,15 +196,20 @@ def generate():
     if kind not in {"summary", "flashcards", "quiz"}:
         return "Invalid study material type.", 400
     try:
-        from study_material import generate_material
+        from study_material import generate_material, MaterialResult
         pages = extract_pages(path)
-        material = generate_material(pages, kind, lecture_chunks, evenly_select, MODEL)
+        result = generate_material(pages, kind, lecture_chunks, evenly_select, MODEL, report=True)
+        material = result.material if isinstance(result, MaterialResult) else result
+        failed = result.failed_sections if isinstance(result, MaterialResult) else []
     except Exception:
         log.exception("Study material generation failed")
         return render_template("summary.html", document_name=session.get("document_name", "Lecture PDF"),
                                error="Generation failed. Check Ollama and try again."), 503
     return render_template("summary.html", document_name=session.get("document_name", "Lecture PDF"),
-                           kind=kind, material=material)
+                           kind=kind, material=material, error=(
+                               'Partial results: generation failed for lecture sections '
+                               + ', '.join(map(str, failed)) + '. Successful sections are shown below.'
+                               if failed else None))
 
 
 @app.route("/ask", methods=["POST"])

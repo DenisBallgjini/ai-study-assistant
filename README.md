@@ -83,7 +83,6 @@ Prerequisites: Python 3.12, Git and [Ollama](https://ollama.com/download). An in
 ```bash
 git clone https://github.com/DenisBallgjini/ai-study-assistant.git
 cd ai-study-assistant
-git switch feature/rag-engine
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install flask PyPDF2 ollama markdown bleach

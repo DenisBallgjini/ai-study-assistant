@@ -81,8 +81,8 @@ python -m evaluation.benchmark --k 5 --candidates 12
 Prerequisites: Python 3.12, Git and [Ollama](https://ollama.com/download). An internet connection is needed initially to install dependencies and download model weights.
 
 ```bash
-git clone https://github.com/DenisBallgjini/ai-study-assistant.git
-cd ai-study-assistant
+git clone https://github.com/DenisBallgjini/local-rag-study-assistant.git
+cd local-rag-study-assistant
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install flask PyPDF2 ollama markdown bleach

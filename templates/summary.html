@@ -7,51 +7,40 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>AI Study Assistant</h1>
-
+<div class="container">
+    <h1>AI Study Assistant</h1>
+    <p>PDF ready: <strong>{{ document_name }}</strong></p>
+    <h2>Ask Your Notes</h2>
+    <form action="{{ url_for('ask') }}" method="POST">
+        <input type="text" name="question" maxlength="1000" placeholder="Ask a question about your PDF" required>
+        <label for="mode">Retrieval mode</label>
+        <select id="mode" name="mode">
+            <option value="dense">Semantic search (fast)</option>
+            <option value="reranked">Semantic search + reranking</option>
+        </select>
+        <button type="submit">Ask</button>
+    </form>
+    <h2>Study materials</h2>
+    <p>Generate only what you need. Full-document generation takes longer than asking a question.</p>
+    <form action="{{ url_for('generate') }}" method="POST">
+        <button type="submit" name="kind" value="summary">Generate summary</button>
+        <button type="submit" name="kind" value="flashcards">Generate flashcards</button>
+        <button type="submit" name="kind" value="quiz">Generate practice quiz</button>
+    </form>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% if kind == "summary" %}
         <h2>Lecture Summary</h2>
-        <div class="summary-box">{{ summary | markdown }}</div>
-
-        <h2>AI Flashcards</h2>
-        {% if flashcards %}
-            {% for card in flashcards %}
-                <div class="flashcard">
-                    <p><strong>Q:</strong> {{ card.question }}</p>
-                    <div class="answer">
-                        <p><strong>A:</strong> {{ card.answer }}</p>
-                    </div>
-                </div>
-            {% endfor %}
-        {% else %}
-            <p>No flashcards generated.</p>
-        {% endif %}
-
-        <h2>AI Practice Quiz</h2>
-        {% if quiz %}
-            {% for item in quiz %}
-                <details class="quiz-item">
-                    <summary>{{ loop.index }}. {{ item.question }}</summary>
-                    <p>{{ item.answer }}</p>
-                </details>
-            {% endfor %}
-        {% else %}
-            <p>No quiz questions generated.</p>
-        {% endif %}
-
-        <h2>Ask Your Notes</h2>
-        <form action="/ask" method="POST">
-            <input type="text" name="question"
-                   placeholder="Ask a question about your PDF" required>
-            <label for="mode">Retrieval mode</label>
-            <select id="mode" name="mode">
-                <option value="dense">Semantic search (fast)</option>
-                <option value="reranked">Semantic search + reranking</option>
-            </select>
-            <button type="submit">Ask</button>
-        </form>
-
-        <p><a href="/">Upload Another PDF</a></p>
-    </div>
+        <div class="summary-box">{{ material | markdown }}</div>
+    {% elif kind in ("flashcards", "quiz") %}
+        <h2>{{ "AI Flashcards" if kind == "flashcards" else "AI Practice Quiz" }}</h2>
+        {% for item in material %}
+        <details class="quiz-item">
+            <summary>{{ loop.index }}. {{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+        </details>
+        {% else %}<p>No questions generated.</p>{% endfor %}
+    {% endif %}
+    <p><a href="{{ url_for('home') }}">Upload Another PDF</a></p>
+</div>
 </body>
 </html>

@@ -10,7 +10,7 @@ from pathlib import Path
 import bleach
 import markdown
 import ollama
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect, url_for
 from markupsafe import Markup
 from PyPDF2 import PdfReader
 from PyPDF2.errors import PdfReadError
@@ -168,12 +168,43 @@ def upload():
         path.unlink(missing_ok=True)
         return "This PDF has no extractable text. Scanned PDFs require OCR.", 400
     session["document_id"] = path.name
+    session["document_name"] = uploaded.filename[:200]
+    return redirect(url_for("study"), code=303)
+
+
+def current_document():
+    document_id = session.get("document_id", "")
+    if not re.fullmatch(r"[0-9a-f]{32}\\.pdf", document_id):
+        return None
+    path = UPLOADS / document_id
+    return path if path.is_file() else None
+
+
+@app.route("/study")
+def study():
+    if current_document() is None:
+        return redirect(url_for("home"))
+    return render_template("summary.html", document_name=session.get("document_name", "Lecture PDF"))
+
+
+@app.route("/generate", methods=["POST"])
+def generate():
+    path = current_document()
+    if path is None:
+        return "Please upload a PDF first.", 400
+    kind = request.form.get("kind", "")
+    if kind not in {"summary", "flashcards", "quiz"}:
+        return "Invalid study material type.", 400
     try:
-        summary, flashcards, quiz = generate_study_material(pages)
+        from study_material import generate_material
+        pages = extract_pages(path)
+        material = generate_material(pages, kind, lecture_chunks, evenly_select, MODEL)
     except Exception:
-        log.exception("Local AI generation failed")
-        return "AI generation failed. Check the Flask terminal and that Ollama is running with the selected model.", 503
-    return render_template("summary.html", summary=summary, flashcards=flashcards, quiz=quiz, concepts=[])
+        log.exception("Study material generation failed")
+        return render_template("summary.html", document_name=session.get("document_name", "Lecture PDF"),
+                               error="Generation failed. Check Ollama and try again."), 503
+    return render_template("summary.html", document_name=session.get("document_name", "Lecture PDF"),
+                           kind=kind, material=material)
 
 
 @app.route("/ask", methods=["POST"])

@@ -10,16 +10,36 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setitem(study.app.config, "TESTING", True)
     return study.app.test_client()
 
-def test_upload_still_generates_study_material(client, monkeypatch):
-    pages = [(1, "TCP")]
-    monkeypatch.setattr(study, "extract_pages", lambda path: pages)
-    monkeypatch.setattr(study, "generate_study_material", lambda p: (
-        "Example summary", [{"question": "Card Q", "answer": "Card A"}],
-        [{"question": "Quiz Q", "answer": "Quiz A"}]))
-    response = client.post("/upload", data={"pdf": (io.BytesIO(b"%PDF-1.4"), "notes.pdf")})
+def test_upload_does_not_call_ai(client, monkeypatch):
+    monkeypatch.setattr(study, "extract_pages", lambda path: [(1, "TCP")])
+    def fail(*args, **kwargs):
+        pytest.fail("Upload must not call AI")
+    monkeypatch.setattr(study.ollama, "chat", fail)
+    response = client.post("/upload", data={"pdf": (io.BytesIO(b"%PDF-1.4"), "notes.pdf")}, follow_redirects=True)
     assert response.status_code == 200
-    for text in (b"Example summary", b"Card Q", b"Quiz Q", b"Ask Your Notes"):
-        assert text in response.data
+    assert b"notes.pdf" in response.data
+    assert b"Ask Your Notes" in response.data
+    assert b"Generate summary" in response.data
+
+def test_generate_on_demand(client, monkeypatch):
+    import study_material
+    monkeypatch.setattr(study, "extract_pages", lambda path: [(1, "TCP")])
+    calls = []
+    def generate(pages, kind, *args):
+        calls.append(kind)
+        return "Example summary" if kind == "summary" else [{"question": "Card Q", "answer": "Card A"}]
+    monkeypatch.setattr(study_material, "generate_material", generate)
+    client.post("/upload", data={"pdf": (io.BytesIO(b"%PDF-1.4"), "notes.pdf")})
+    assert calls == []
+    for kind in ("summary", "flashcards", "quiz"):
+        response = client.post("/generate", data={"kind": kind})
+        assert response.status_code == 200
+        assert (b"Example summary" if kind == "summary" else b"Card Q") in response.data
+    assert calls == ["summary", "flashcards", "quiz"]
+    assert client.post("/generate", data={"kind": "bad"}).status_code == 400
+
+def test_generate_requires_document(client):
+    assert client.post("/generate", data={"kind": "summary"}).status_code == 400
 
 def test_ask_requires_document(client):
     assert client.post("/ask", data={"question": "TCP?"}).status_code == 400

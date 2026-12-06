@@ -1,0 +1,235 @@
+{
+  "description": "Hand-authored bilingual development benchmark; not a held-out test or representative real lecture corpus.",
+  "passages": [
+    {
+      "page": 1,
+      "text": "TCP stellt eine zuverlässige, verbindungsorientierte Datenübertragung sicher. Verlorene Segmente werden erneut übertragen."
+    },
+    {
+      "page": 2,
+      "text": "UDP ist verbindungslos und garantiert weder Zustellung noch Reihenfolge. Es hat einen geringen Protokollaufwand."
+    },
+    {
+      "page": 3,
+      "text": "DNS übersetzt Domainnamen in IP-Adressen. Resolver können Antworten zwischenspeichern."
+    },
+    {
+      "page": 4,
+      "text": "DHCP weist einem Host automatisch eine IP-Adresse und weitere Netzwerkkonfiguration zu."
+    },
+    {
+      "page": 5,
+      "text": "Ein Switch leitet Ethernet-Frames anhand der MAC-Zieladresse weiter. Er lernt Quelladressen."
+    },
+    {
+      "page": 6,
+      "text": "Ein Router leitet IP-Pakete zwischen verschiedenen Netzwerken anhand seiner Routingtabelle weiter."
+    },
+    {
+      "page": 7,
+      "text": "Bei CSMA/CD erkennt ein Sender Kollisionen während der Übertragung und wartet vor dem erneuten Senden."
+    },
+    {
+      "page": 8,
+      "text": "Die Round-Trip Time bezeichnet die Zeit für eine Nachricht zum Ziel und die Rückkehr einer Antwort."
+    },
+    {
+      "page": 9,
+      "text": "Stop-and-Wait sendet jeweils einen Frame und wartet auf dessen Bestätigung, bevor der nächste Frame gesendet wird."
+    },
+    {
+      "page": 10,
+      "text": "Ein Sliding Window erlaubt mehrere unbestätigte Frames gleichzeitig. Dadurch kann die Leitung besser ausgelastet werden."
+    },
+    {
+      "page": 11,
+      "text": "Ein Primärschlüssel identifiziert einen Datensatz einer relationalen Tabelle eindeutig."
+    },
+    {
+      "page": 12,
+      "text": "Ein Fremdschlüssel verweist auf einen Schlüssel einer anderen Tabelle und unterstützt referenzielle Integrität."
+    },
+    {
+      "page": 13,
+      "text": "Ein Deadlock entsteht, wenn Prozesse zyklisch auf Ressourcen warten, die von anderen beteiligten Prozessen gehalten werden."
+    },
+    {
+      "page": 14,
+      "text": "Virtueller Speicher bildet virtuelle Adressen auf physische Speicheradressen ab. Nicht residente Seiten können nachgeladen werden."
+    },
+    {
+      "page": 15,
+      "text": "Photosynthese wandelt Lichtenergie in chemische Energie um. Pflanzen nutzen dabei Kohlendioxid und Wasser."
+    },
+    {
+      "page": 16,
+      "text": "Ein binärer Suchbaum ordnet kleinere Schlüssel links und größere Schlüssel rechts an."
+    },
+    {
+      "page": 17,
+      "text": "Breitensuche besucht die Knoten eines Graphen schichtweise und nutzt dazu eine Warteschlange."
+    },
+    {
+      "page": 18,
+      "text": "Eine Hashfunktion bildet einen Schlüssel auf einen Hashwert ab. Verschiedene Schlüssel können denselben Wert ergeben."
+    },
+    {
+      "page": 19,
+      "text": "Ein Mutex schützt einen kritischen Abschnitt vor gleichzeitigem Zugriff mehrerer Threads."
+    },
+    {
+      "page": 20,
+      "text": "Ein Semaphor verwaltet eine Anzahl verfügbarer Berechtigungen für den Zugriff auf eine Ressource."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Which transport protocol ensures reliable delivery?",
+      "relevant_pages": [
+        1
+      ]
+    },
+    {
+      "question": "What protocol has no delivery guarantee?",
+      "relevant_pages": [
+        2
+      ]
+    },
+    {
+      "question": "How are website names translated into numerical network addresses?",
+      "relevant_pages": [
+        3
+      ]
+    },
+    {
+      "question": "How does a computer obtain network settings automatically?",
+      "relevant_pages": [
+        4
+      ]
+    },
+    {
+      "question": "Which device forwards frames using hardware addresses?",
+      "relevant_pages": [
+        5
+      ]
+    },
+    {
+      "question": "Which device connects different IP networks?",
+      "relevant_pages": [
+        6
+      ]
+    },
+    {
+      "question": "What happens when Ethernet transmitters detect a collision?",
+      "relevant_pages": [
+        7
+      ]
+    },
+    {
+      "question": "What measures the time until a reply comes back?",
+      "relevant_pages": [
+        8
+      ]
+    },
+    {
+      "question": "Which method waits for each acknowledgement before sending again?",
+      "relevant_pages": [
+        9
+      ]
+    },
+    {
+      "question": "How can multiple outstanding frames improve link utilization?",
+      "relevant_pages": [
+        10
+      ]
+    },
+    {
+      "question": "What uniquely identifies a row in a database?",
+      "relevant_pages": [
+        11
+      ]
+    },
+    {
+      "question": "How is referential integrity supported between tables?",
+      "relevant_pages": [
+        12
+      ]
+    },
+    {
+      "question": "What happens when processes circularly wait for each other's resources?",
+      "relevant_pages": [
+        13
+      ]
+    },
+    {
+      "question": "How are virtual addresses translated into physical ones?",
+      "relevant_pages": [
+        14
+      ]
+    },
+    {
+      "question": "How do plants convert light into chemical energy?",
+      "relevant_pages": [
+        15
+      ]
+    },
+    {
+      "question": "Where are smaller keys placed in a binary search tree?",
+      "relevant_pages": [
+        16
+      ]
+    },
+    {
+      "question": "Which graph traversal uses a queue?",
+      "relevant_pages": [
+        17
+      ]
+    },
+    {
+      "question": "Can distinct keys produce the same hash value?",
+      "relevant_pages": [
+        18
+      ]
+    },
+    {
+      "question": "What prevents simultaneous access to a critical section?",
+      "relevant_pages": [
+        19
+      ]
+    },
+    {
+      "question": "What counts available permits for access to a resource?",
+      "relevant_pages": [
+        20
+      ]
+    },
+    {
+      "question": "Welche Protokolle unterscheiden sich hinsichtlich zuverlässiger Zustellung?",
+      "relevant_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "question": "Welche Geräte leiten Frames beziehungsweise IP-Pakete weiter?",
+      "relevant_pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "question": "Welche Mechanismen steuern den Zugriff mehrerer Threads auf Ressourcen?",
+      "relevant_pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "question": "Welche Verfahren unterscheiden sich in der Anzahl gleichzeitig unbestätigter Frames?",
+      "relevant_pages": [
+        9,
+        10
+      ]
+    }
+  ]
+}

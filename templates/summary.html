@@ -43,6 +43,11 @@
         <form action="/ask" method="POST">
             <input type="text" name="question"
                    placeholder="Ask a question about your PDF" required>
+            <label for="mode">Retrieval mode</label>
+            <select id="mode" name="mode">
+                <option value="dense">Semantic search (fast)</option>
+                <option value="reranked">Semantic search + reranking</option>
+            </select>
             <button type="submit">Ask</button>
         </form>
 

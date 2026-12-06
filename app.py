@@ -11,7 +11,7 @@ import bleach
 import markdown
 import ollama
 from flask import Flask, render_template, request, session
-from markupsafe import Markup, escape
+from markupsafe import Markup
 from PyPDF2 import PdfReader
 from PyPDF2.errors import PdfReadError
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -187,20 +187,21 @@ def ask():
     question = request.form.get("question", "").strip()[:1000]
     if not question:
         return "Please enter a question.", 400
+    mode = request.form.get("mode", "dense")
+    if mode not in {"dense", "reranked"}:
+        return "Invalid retrieval mode.", 400
     try:
-        pages = extract_pages(path)
+        from rag.service import answer_document
+        result = answer_document(path, question, mode, extract_pages)
     except (PdfReadError, ValueError, OSError, KeyError):
-        return "Unable to read the uploaded PDF.", 400
-    terms = set(re.findall(r"\w+", question.lower())) - {"what", "is", "the", "a", "an", "how", "does", "do", "explain", "tell", "me"}
-    best, best_score = "", 0
-    for number, page in pages:
-        for sentence in re.split(r"(?<=[.!?])\s+", page):
-            overlap = len(terms & set(re.findall(r"\w+", sentence.lower())))
-            if overlap > best_score:
-                best, best_score = f"PDF page {number}: {sentence.strip()}", overlap
-    if not best:
-        best = "I couldn't find a relevant passage in your uploaded notes."
-    return "<h2>Relevant passage from your PDF</h2><p>" + str(escape(best)) + '</p><p><a href="/">Back Home</a></p>'
+        log.exception("Unable to process document for RAG")
+        return render_template("answer.html", question=question, mode=mode,
+                               error="Unable to process the document. Please check the PDF and try again."), 503
+    except Exception:
+        log.exception("Local RAG failed")
+        return render_template("answer.html", question=question, mode=mode,
+                               error="Local AI is unavailable. Check Ollama and the terminal, then try again."), 503
+    return render_template("answer.html", question=question, mode=mode, result=result)
 
 
 if __name__ == "__main__":

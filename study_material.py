@@ -43,7 +43,7 @@ def generate_material(pages, kind, chunker, selector, model, chat=None):
         response = chat(model=model, messages=[
             {"role": "system", "content": RULES + PROMPTS[kind]},
             {"role": "user", "content": json.dumps({"lecture_excerpt": chunk}, ensure_ascii=False)},
-        ], format="json", options={"temperature": 0, "num_ctx": 6144, "num_predict": 1200 if kind == "summary" else 650})
+        ], format="json", options={"temperature": 0.3, "repeat_penalty": 1.15, "repeat_last_n": 128, "num_ctx": 6144, "num_predict": 1000 if kind == "summary" else 650})
         parsed = parse_material(response.message.content, kind)
         if kind == "summary":
             summaries.append(f"## Lecture section {i}\n\n{parsed}")
